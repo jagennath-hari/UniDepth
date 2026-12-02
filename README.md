@@ -1,27 +1,42 @@
-[![arXiv](https://img.shields.io/badge/arXiv-UniDepth-red)](https://arxiv.org/abs/2403.18913)
-[![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Cooming%20Soon-yellow)](https://huggingface.co/spaces/lpiccinelli/UniDepth)
+[![arXiv](https://img.shields.io/badge/UniDepthV2%20arXiv-2502.20110-blue?logo=arxiv&color=%23B31B1B)](https://arxiv.org/abs/2502.20110)
+[![arXiv](https://img.shields.io/badge/UniDepthV1%20arXiv-2403.18913-blue?logo=arxiv-v1&color=%23B31B1B)](https://arxiv.org/abs/2403.18913)
+[![ProjectPage](https://img.shields.io/badge/Project_Page-UniDepth-blue)](https://lpiccinelli-eth.github.io/pub/unidepth/)
 
-[![KITTI Benchmark](https://img.shields.io/badge/KITTI%20Benchmark-1st%20(at%20submission%20time)-blue)](https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_prediction)
-[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/unidepth-universal-monocular-metric-depth/monocular-depth-estimation-on-nyu-depth-v2)](https://paperswithcode.com/sota/monocular-depth-estimation-on-nyu-depth-v2?p=unidepth-universal-monocular-metric-depth)
-[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/unidepth-universal-monocular-metric-depth/monocular-depth-estimation-on-kitti-eigen)](https://paperswithcode.com/sota/monocular-depth-estimation-on-kitti-eigen?p=unidepth-universal-monocular-metric-depth)
+# UniDepthV2: Universal Monocular Metric Depth Estimation Made Simpler
+
+[![KITTI Benchmark](https://img.shields.io/badge/KITTI%20Benchmark-1st%20(at%20submission%20time)-orange)](https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_prediction)
+[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/unidepthv2-universal-monocular-metric-depth/monocular-depth-estimation-on-nyu-depth-v2)](https://paperswithcode.com/sota/monocular-depth-estimation-on-nyu-depth-v2?p=unidepthv2-universal-monocular-metric-depth)
+[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/unidepthv2-universal-monocular-metric-depth/monocular-depth-estimation-on-kitti-eigen)](https://paperswithcode.com/sota/monocular-depth-estimation-on-kitti-eigen?p=unidepthv2-universal-monocular-metric-depth)
+
+
+![](assets/docs/unidepthv2-banner.png)
+
+> [**UniDepthV2: Universal Monocular Metric Depth Estimation Made Simpler**](https://arxiv.org/abs/2502.20110),  
+> Luigi Piccinelli, Christos Sakaridis, Yung-Hsu Yang, Mattia Segu, Siyuan Li, Wim Abbeloos, Luc Van Gool,  
+> under submission,  
+> *Paper at [arXiv 2502.20110](https://arxiv.org/abs/2502.20110.pdf)*  
 
 
 # UniDepth: Universal Monocular Metric Depth Estimation
+
+[![KITTI Benchmark](https://img.shields.io/badge/KITTI%20Benchmark-1st%20(at%20submission%20time)-orange)](https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_prediction)
+[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/unidepth-universal-monocular-metric-depth/monocular-depth-estimation-on-nyu-depth-v2)](https://paperswithcode.com/sota/monocular-depth-estimation-on-nyu-depth-v2?p=unidepth-universal-monocular-metric-depth)
+[![PWC](https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/unidepth-universal-monocular-metric-depth/monocular-depth-estimation-on-kitti-eigen)](https://paperswithcode.com/sota/monocular-depth-estimation-on-kitti-eigen?p=unidepth-universal-monocular-metric-depth)
 
 ![](assets/docs/unidepth-banner.png)
 
 > [**UniDepth: Universal Monocular Metric Depth Estimation**](https://arxiv.org/abs/2403.18913),  
 > Luigi Piccinelli, Yung-Hsu Yang, Christos Sakaridis, Mattia Segu, Siyuan Li, Luc Van Gool, Fisher Yu,  
-> CVPR 2024 (to appear),  
+> CVPR 2024,  
 > *Paper at [arXiv 2403.18913](https://arxiv.org/pdf/2403.18913.pdf)*  
+
 
 
 ## News and ToDo
 
-- [ ] Release UniDepth on PyPI.
-- [ ] Release HuggingFace/Gradio demo.
-- [ ] Release smaller V2 models (Small and Base).
-- [x] `01.05.2024`: Release UniDepthV2.
+- [ ] HuggingFace/Gradio demo.
+- [x] `28.02.2025`: Release UniDepthV2.
+- [x] `15.10.2024`: Release training code.
 - [x] `02.04.2024`: Release UniDepth as python package.
 - [x] `01.04.2024`: Inference code and V1 models are released.
 - [x] `26.02.2024`: UniDepth is accepted at CVPR 2024! (Highlight :star:)
@@ -45,7 +60,7 @@
 Requirements are not in principle hard requirements, but there might be some differences (not tested):
 - Linux
 - Python 3.10+ 
-- CUDA 11.8
+- CUDA 11.8+
 
 Install the environment needed to run UniDepth with:
 ```shell
@@ -55,12 +70,15 @@ export NAME=Unidepth
 python -m venv $VENV_DIR/$NAME
 source $VENV_DIR/$NAME/bin/activate
 
-# Install UniDepth and dependencies
+# Install UniDepth and dependencies, cuda >11.8 work fine, too.
 pip install -e . --extra-index-url https://download.pytorch.org/whl/cu118
 
 # Install Pillow-SIMD (Optional)
 pip uninstall pillow
 CC="cc -mavx2" pip install -U --force-reinstall pillow-simd
+
+# Install KNN (for evaluation only)
+cd unidepth/ops/knn;bash compile.sh;cd ../../../
 ```
 
 If you use conda, you should change the following: 
@@ -80,7 +98,7 @@ Run UniDepth on the given assets to test your installation (you can check this s
 ```shell
 python ./scripts/demo.py
 ```
-If everything runs correctly, `demo.py` should print: `ARel: 5.13%`.
+If everything runs correctly, `demo.py` should print: `ARel: 7.45%`.
 
 If you encounter `Segmentation Fault` after running the demo, you may need to uninstall torch via pip (`pip uninstall torch`) and install the torch version present in [requirements](requirements.txt) with `conda`.
 
@@ -126,7 +144,15 @@ intrinsics_path = "assets/demo/intrinsics.npy"
 # Load the intrinsics if available
 intrinsics = torch.from_numpy(np.load(intrinsics_path)) # 3 x 3
 
-predictions = model.infer(rgb, intrinsics)
+# For V2, we defined camera classes. If you pass a 3x3 tensor (as above)
+# it will convert to Pinhole, but you can pass classes from camera.py.
+# The `Camera` class is meant as an abstract, use only child classes as e.g.:
+from unidepth.utils.camera import Pinhole, Fisheye624
+
+camera = Pinhole(K=intrinsics) # pinhole 
+# fill in fisheye, params: fx,fy,cx,cy,d1,d2,d3,d4,d5,d6,t1,t2,s1,s2,s3,s4
+camera = Fisheye624(params=torch.tensor([...]))
+predictions = model.infer(rgb, camera)
 ```
 
 To use the forward method for your custom training, you should:  
@@ -141,13 +167,49 @@ data = {"image": rgb, "K": intrinsics}
 predictions = model(data, {})
 ```
 
-Please visit [Hugging Face](https://huggingface.co/lpiccinelli) to access the repo models with weights. You can load UniDepth as:
+## Model Zoo
+
+The available models are the following:
+
+<table border="0">
+    <tr>
+        <th>Model</th>
+        <th>Backbone</th>
+        <th>Name</th>
+    </tr>
+    <tr>
+        <td rowspan="2"><b>UnidepthV1</b></td>
+        <td>ConvNext-L</td>
+        <td><a href="https://huggingface.co/lpiccinelli/unidepth-v1-cnvnxtl">unidepth-v1-cnvnxtl</a></td>
+    </tr>
+    <tr>
+        <td>ViT-L</td>
+        <td><a href="https://huggingface.co/lpiccinelli/unidepth-v1-vitl14">unidepth-v1-vitl14</a></td>
+    </tr>
+    <hr style="border: 2px solid black;">
+    <tr>
+        <td rowspan="3"><b>UnidepthV2</b></td>
+        <td>ViT-S</td>
+        <td><a href="https://huggingface.co/lpiccinelli/unidepth-v2-vits14">unidepth-v2-vits14</a></td>
+    </tr>
+    <tr>
+        <td>ViT-B</td>
+        <td><a href="https://huggingface.co/lpiccinelli/unidepth-v2-vitb14">unidepth-v2-vits14</a></td>
+    </tr>
+    <tr>
+        <td>ViT-L</td>
+        <td><a href="https://huggingface.co/lpiccinelli/unidepth-v2-vitl14">unidepth-v2-vitl14</a></td>
+    </tr>
+</table>
+
+Please visit [Hugging Face](https://huggingface.co/lpiccinelli) or click on the links above to access the repo models with weights.
+You can load UniDepth as the following, with `name` variable matching the table above:
 
 ```python
 from unidepth.models import UniDepthV1, UniDepthV2
 
-model_v1 = UniDepthV1.from_pretrained(f"lpiccinelli/unidepth-v1-{backbone}")
-model_v2 = UniDepthV2.from_pretrained(f"lpiccinelli/unidepth-v2-{backbone}")
+model_v1 = UniDepthV1.from_pretrained(f"lpiccinelli/{name}")
+model_v2 = UniDepthV2.from_pretrained(f"lpiccinelli/{name}")
 ```
 
 In addition, we provide loading from TorchHub as:
@@ -159,37 +221,42 @@ backbone = "vitl14"
 model = torch.hub.load("lpiccinelli-eth/UniDepth", "UniDepth", version=version, backbone=backbone, pretrained=True, trust_repo=True, force_reload=True)
 ```
 
-where backbones available are "vitl14" and "cnvnxtl", and versions available are "v1" and "v2".
 You can look into function `UniDepth` in [hubconf.py](hubconf.py) to see how to instantiate the model from local file: provide a local `path` in line 34.
 
 
 ## UniDepthV2
 
 Visit [UniDepthV2 ReadMe](assets/docs/V2_README.md) for a more detailed changelog.
-To summarize the main differences are:  
-- Input shape and ratio flexibility.  
-- Confidence output  
-- Decoder design  
-- Faster inference  
-- ONNX support
+To summarize the main differences are:
+- Improved performance and edge sharpness. (`EdgeGuidedLocalSSI`)
+- Input shape and ratio flexibility. (`self.resolution_level`)
+- Confidence output.
+- Faster inference.
+- ONNX support.
+- New cameras support (see `camera.py`).
+
+UnidepthV2old is actually V1 version updated to compensate for wave artifacts due to wrong LiDAR accumulation.
+
+## Training
+
+Please [visit the training README](scripts/README.md) for more information.
 
 
 ## Results
 
 ### Metric Depth Estimation
 The performance reported is for UniDepthV1 model and the metrics is d1 (higher is better) on zero-shot evaluation. The common split between SUN-RGBD and NYUv2 is removed from SUN-RGBD validation set for evaluation. 
-*: non zero-shot on NYUv2 and KITTI.
 
 | Model | NYUv2 | SUN-RGBD | ETH3D | Diode (In) | IBims-1 | KITTI | Nuscenes | DDAD | 
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| BTS* | 88.5 | 76.1 | 26.8 | 19.2 | 53.1 | 96.2 | 33.7 | 43.0 |
-| AdaBins* | 90.1 | 77.7 | 24.3 | 17.4 | 55.0 | 96.3 | 33.3 | 37.7 |
-| NeWCRF* | 92.1 | 75.3 | 35.7 | 20.1 | 53.6 | 97.5 | 44.2 | 45.6 | 
-| iDisc* | 93.8 | 83.7 | 35.6 | 23.8 | 48.9 | 97.5 | 39.4 | 28.4 |
-| ZoeDepth* | 95.2 | 86.7 | 35.0 | 36.9 | 58.0 | 96.5 | 28.3 | 27.2 |
+| iDisc | 93.8 | 83.7 | 35.6 | 23.8 | 48.9 | 97.5 | 39.4 | 28.4 |
+| ZoeDepth | 95.2 | 86.7 | 35.0 | 36.9 | 58.0 | 96.5 | 28.3 | 27.2 |
 | Metric3D | 92.6 | 15.4 | 45.6 | 39.2 | 79.7 | 97.5 | 72.3 | - |
-| UniDepth_ConvNext | 97.2| 94.8 | 49.8 | 60.2 | 79.7 | 97.2 | 83.3 | 83.2 |
-| UniDepth_ViT | 98.4 | 96.6 | 32.6 | 77.1 | 23.9 | 98.6 | 86.2 | 86.4 |
+| Metric3Dv2 | 98.9 | 81.2 | 90.0 | - | 68.4 | 98.5 | 84.1 | - |
+| DepthPro | - | 83.1 | 39.7 | - | 82.3 | - | 56.6 | 29.9 |
+| UniDepthV1 | 98.4 | 94.3 | 18.5 | 77.1 | 15.7 | 98.6 | 84.6 | 85.8 |
+| UniDepthV2 | 98.8 | 96.4 | 85.2 | - | 94.5 | 98.9 | 87.0 | 88.2 |
+
 
 
 ## Contributions
@@ -199,16 +266,27 @@ If you find any bug in the code, please report to Luigi Piccinelli (lpiccinelli@
 
 ## Citation
 
-If you find our work useful in your research please consider citing our publication:
+If you find our work useful in your research please consider citing our publications:
 ```bibtex
 @inproceedings{piccinelli2024unidepth,
-    title={UniDepth: Universal Monocular Metric Depth Estimation},
-    author = {Piccinelli, Luigi and Yang, Yung-Hsu and Sakaridis, Christos and Segu, Mattia and Li, Siyuan and Van Gool, Luc and Yu, Fisher},
-    booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
-    year={2024}
+    title     = {{U}ni{D}epth: Universal Monocular Metric Depth Estimation},
+    author    = {Piccinelli, Luigi and Yang, Yung-Hsu and Sakaridis, Christos and Segu, Mattia and Li, Siyuan and Van Gool, Luc and Yu, Fisher},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    year      = {2024}
 }
 ```
 
+```bibtex
+@misc{piccinelli2025unidepthv2,
+      title={{U}ni{D}epth{V2}: Universal Monocular Metric Depth Estimation Made Simpler}, 
+      author={Luigi Piccinelli and Christos Sakaridis and Yung-Hsu Yang and Mattia Segu and Siyuan Li and Wim Abbeloos and Luc Van Gool},
+      year={2025},
+      eprint={2502.20110},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2502.20110}, 
+}
+```
 
 ## License
 

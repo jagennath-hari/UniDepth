@@ -6,7 +6,10 @@
 __pycache__/
 
 #scripts
-*.sh
+_*.sh
+___*.py
 
 # package
-unidepth.egg-info
+**/build/
+**/dist/
+**/*.egg-info/
